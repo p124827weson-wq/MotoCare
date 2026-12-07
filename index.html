@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101827">
+  <title>MotoCare｜機車維修管理平台</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Noto+Sans+TC:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="layout">
+  <aside class="sidebar" id="sidebar">
+    <a class="brand" href="#"><span class="brand-icon">M</span><span><b>MotoCare</b><small>WORKSHOP MANAGEMENT</small></span></a>
+    <div class="shop"><span class="shop-icon">MC</span><span><b>城市機車工坊</b><small>店家管理中心</small></span></div>
+    <p class="nav-caption">工作空間</p>
+    <nav>
+      <button class="nav-link active" data-page="dashboard"><span>▦</span>營運總覽</button>
+      <button class="nav-link" data-page="orders"><span>▤</span>維修工單 <i id="navPending">4</i></button>
+      <button class="nav-link" data-page="customers"><span>♙</span>客戶與車輛</button>
+      <button class="nav-link" data-page="inventory"><span>▧</span>零件庫存</button>
+      <button class="nav-link" data-page="tracking"><span>⌖</span>客戶進度查詢</button>
+      <button class="nav-link" data-page="reports"><span>▥</span>營運報表</button>
+    </nav>
+    <div class="sidebar-bottom"><div class="help"><b>✦ 使用展示資料</b><p>本系統為課堂專題雛形，資料保存在目前瀏覽器。</p></div><div class="profile"><span class="profile-avatar">林</span><span><b>林店長</b><small>系統管理員</small></span></div></div>
+  </aside>
+  <main class="main">
+    <header class="topbar"><button class="mobile-menu" id="mobileMenu">☰</button><div class="crumb">工作空間 <span>/</span> <b id="pageTitle">營運總覽</b></div><div class="top-right"><span id="today"></span><span class="avatar">林</span></div></header>
+    <section class="page active" id="page-dashboard">
+      <div class="heading"><div><p class="eyebrow">WORKSHOP OVERVIEW</p><h1>早安，林店長 <span>✦</span></h1><p class="muted">掌握今日店務狀況，快速安排維修工作。</p></div><button class="primary" data-modal="order">＋ 新增維修工單</button></div>
+      <div class="stats">
+        <article class="stat"><div>今日維修工單 <span class="stat-icon blue">▤</span></div><strong id="todayOrders">08</strong><small>今日登記案件</small></article>
+        <article class="stat"><div>待處理案件 <span class="stat-icon orange">◷</span></div><strong id="pendingOrders">04</strong><small>待檢修與施工中</small></article>
+        <article class="stat"><div>本月維修金額 <span class="stat-icon green">$</span></div><strong id="monthlyRevenue">NT$ 86,400</strong><small>依示範工單統計</small></article>
+        <article class="stat"><div>低庫存品項 <span class="stat-icon red">!</span></div><strong id="lowStockCount">03</strong><small>建議安排補貨</small></article>
+      </div>
+      <div class="dashboard-grid">
+        <article class="panel"><div class="panel-head"><div><h2>近期維修工單</h2><p>追蹤店內最新維修案件</p></div><button class="link-btn" data-goto="orders">查看全部 →</button></div><div class="table-wrap"><table><thead><tr><th>工單編號</th><th>客戶／車輛</th><th>維修項目</th><th>狀態</th><th>金額</th></tr></thead><tbody id="recentOrders"></tbody></table></div></article>
+        <article class="panel"><div class="panel-head"><div><h2>庫存提醒</h2><p>低於安全庫存的零件</p></div><button class="link-btn" data-goto="inventory">查看 →</button></div><div id="stockAlerts" class="alerts"></div></article>
+      </div>
+      <div class="dashboard-grid lower-grid">
+        <article class="panel"><div class="panel-head"><div><h2>本週維修概況</h2><p>示範工單數量</p></div><span class="tag">本週</span></div><div class="chart"><div class="chart-bars"><span style="height:45%"><i>一</i></span><span style="height:68%"><i>二</i></span><span style="height:54%"><i>三</i></span><span style="height:84%"><i>四</i></span><span style="height:72%"><i>五</i></span><span style="height:36%"><i>六</i></span><span style="height:22%"><i>日</i></span></div></div><div class="legend"><span></span>工單量（示意）</div></article>
+        <article class="panel"><div class="panel-head"><div><h2>快速操作</h2><p>常用店務功能</p></div></div><div class="quick"><button data-modal="order"><b class="quick-icon">＋</b><span><strong>建立維修工單</strong><small>登記新的維修需求</small></span>→</button><button data-modal="customer"><b class="quick-icon purple">♙</b><span><strong>新增客戶資料</strong><small>建立客戶與車輛檔案</small></span>→</button><button data-goto="inventory"><b class="quick-icon orange">▧</b><span><strong>查看零件庫存</strong><small>確認庫存與補貨需求</small></span>→</button></div></article>
+      </div>
+    </section>
+    <section class="page" id="page-orders">
+      <div class="heading"><div><p class="eyebrow">SERVICE MANAGEMENT</p><h1>維修工單</h1><p class="muted">建立、追蹤與管理每一筆維修服務。</p></div><button class="primary" data-modal="order">＋ 新增維修工單</button></div>
+      <div class="toolbar"><input id="orderSearch" placeholder="搜尋工單、客戶或車牌…"><select id="orderFilter"><option value="all">所有狀態</option><option>待檢修</option><option>施工中</option><option>待取車</option><option>已完成</option></select></div>
+      <article class="panel"><div class="table-wrap"><table><thead><tr><th>工單編號</th><th>客戶</th><th>車牌／車型</th><th>維修項目</th><th>金額</th><th>狀態</th><th>操作</th></tr></thead><tbody id="ordersTable"></tbody></table></div><div class="table-foot" id="orderCount"></div></article>
+    </section>
+    <section class="page" id="page-customers">
+      <div class="heading"><div><p class="eyebrow">CUSTOMER RELATIONSHIP</p><h1>客戶與車輛</h1><p class="muted">集中管理客戶聯絡方式、車輛資訊與服務紀錄。</p></div><button class="primary" data-modal="customer">＋ 新增客戶</button></div>
+      <div class="toolbar"><input id="customerSearch" placeholder="搜尋姓名、電話或車牌…"><span class="muted" id="customerCount"></span></div><div class="customer-grid" id="customerGrid"></div>
+    </section>
+    <section class="page" id="page-inventory">
+      <div class="heading"><div><p class="eyebrow">PARTS & INVENTORY</p><h1>零件庫存</h1><p class="muted">掌握零件數量、價格與補貨狀態。</p></div><button class="primary" data-modal="part">＋ 新增零件</button></div>
+      <div class="stats compact"><article class="stat"><div>零件品項</div><strong id="partKinds">12</strong><small>目前建檔品項</small></article><article class="stat"><div>庫存總數</div><strong id="partUnits">248</strong><small>所有零件數量合計</small></article><article class="stat"><div>低庫存品項</div><strong id="partLow">03</strong><small>低於安全庫存</small></article></div>
+      <div class="toolbar"><input id="partSearch" placeholder="搜尋零件名稱或編號…"><select id="partFilter"><option value="all">所有庫存</option><option value="low">低庫存</option><option value="normal">庫存正常</option></select></div>
+      <article class="panel"><div class="table-wrap"><table><thead><tr><th>編號</th><th>零件名稱</th><th>分類</th><th>庫存</th><th>安全庫存</th><th>單價</th><th>狀態</th><th>操作</th></tr></thead><tbody id="partsTable"></tbody></table></div></article>
+    </section>
+    <section class="page" id="page-tracking">
+      <div class="heading"><div><p class="eyebrow">CUSTOMER PORTAL</p><h1>客戶進度查詢</h1><p class="muted">模擬客戶使用工單編號與手機末三碼查詢維修進度。</p></div></div>
+      <div class="tracking-layout"><article class="panel tracking-box"><div class="tracking-symbol">⌖</div><h2>查詢維修進度</h2><p class="muted">輸入維修單號與聯絡手機末三碼。</p><form id="trackingForm"><label>維修工單編號<input id="trackingId" placeholder="例如：MC-20261207-01" required></label><label>手機末三碼<input id="trackingPhone" placeholder="例如：168" maxlength="3" inputmode="numeric" required></label><button class="primary full">查詢進度 →</button></form><div id="trackingResult"></div></article><aside class="tracking-info"><div>🏍️</div><h2>維修進度透明，服務更安心</h2><p>減少客戶反覆致電詢問的時間，也讓店家更有效率地回覆維修狀態。</p><ul><li>✓ 即時掌握維修狀態</li><li>✓ 查看維修項目與報價</li><li>✓ 減少電話詢問成本</li></ul></aside></div>
+    </section>
+    <section class="page" id="page-reports">
+      <div class="heading"><div><p class="eyebrow">BUSINESS INSIGHTS</p><h1>營運報表</h1><p class="muted">透過簡易統計掌握維修服務與營運狀況。</p></div><span class="tag">示範資料</span></div>
+      <div class="stats"><article class="stat"><div>累計工單</div><strong id="reportTotal">36</strong><small>系統示範資料</small></article><article class="stat"><div>已完成工單</div><strong id="reportDone">24</strong><small>完成案件</small></article><article class="stat"><div>平均工單金額</div><strong id="reportAverage">NT$ 1,280</strong><small>依目前工單估算</small></article><article class="stat"><div>待處理工單</div><strong id="reportPending">4</strong><small>需持續追蹤</small></article></div>
+      <article class="panel report-panel"><div class="panel-head"><div><h2>工單狀態分布</h2><p>依目前系統工單資料計算</p></div></div><div id="statusBreakdown"></div></article>
+    </section>
+    <footer>© 2026 MotoCare Workshop OS <span>課堂專題系統雛形｜使用模擬資料</span></footer>
+  </main>
+</div>
+<div class="modal-backdrop" id="modalBackdrop"><section class="modal"><header><div><p class="eyebrow">MOTOCARE WORKSPACE</p><h2 id="modalTitle">新增資料</h2></div><button id="modalClose" class="close">×</button></header><form id="modalForm"><div id="modalFields" class="form-grid"></div><div class="modal-actions"><button type="button" class="secondary" id="modalCancel">取消</button><button type="submit" class="primary">儲存資料</button></div></form></section></div>
+<div class="toast" id="toast"></div>
+<script src="app.js"></script>
+</body></html>
