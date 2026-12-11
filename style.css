@@ -3,23 +3,22 @@
 .status-select{border:1px solid #e7ebf2;border-radius:6px;background:#fff;padding:5px 7px;color:#586477;font-size:10px}.small-btn{border:1px solid #e5e9f0;background:#fff;color:#687487;border-radius:6px;padding:5px 8px;font-size:9px}.small-btn:hover{border-color:#aab9fa;color:#4263eb}
 
 
-/* Sidebar: keep every navigation item reachable on shorter screens */
-.sidebar{
-  height:100vh;
-  height:100dvh;
-  overflow-y:auto;
-  overflow-x:hidden;
-  overscroll-behavior:contain;
-  scrollbar-width:thin;
-  scrollbar-color:#40516d #111b2d;
-}
-.sidebar nav,
-.sidebar-bottom{
-  flex-shrink:0;
-}
-.sidebar-bottom{
-  margin-top:auto;
-}
-.sidebar::-webkit-scrollbar{width:6px}
-.sidebar::-webkit-scrollbar-track{background:#111b2d}
-.sidebar::-webkit-scrollbar-thumb{background:#40516d;border-radius:8px}
+/* MotoCare performance workshop theme */
+:root{--ink:#f1f3f5;--muted:#a2a8b3;--line:#30333a;--bg:#101114;--blue:#ed2939;--blue-soft:rgba(237,41,57,.14)}
+html,body{background:#101114;color:#f1f3f5}body{color:var(--ink)}
+.sidebar{background:linear-gradient(180deg,#17181c 0%,#101114 100%);color:#e6e8ec;border-right:1px solid #2c2e34;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;scrollbar-color:#484b53 transparent;scrollbar-width:thin}
+.sidebar nav{gap:6px}.shop-icon{background:#c91d2e;color:#fff;box-shadow:0 0 20px rgba(237,41,57,.22)}
+.nav-link{color:#b5bac3;border-radius:8px;transition:background .18s ease,color .18s ease,transform .18s ease}.nav-link:hover{color:#fff;background:#25272d}.nav-link.active{color:#fff;background:linear-gradient(100deg,#c91d2e,#9f1422);box-shadow:inset 3px 0 #ff6570,0 5px 16px rgba(115,9,21,.24)}
+.sidebar-bottom{border-top:1px solid #303239;padding-top:14px}.profile,.help{color:#c5c9d0}
+.main,.page{background:#101114;color:var(--ink)}.topbar{background:rgba(16,17,20,.94);border-bottom:1px solid #2b2e34;color:#eceef1}.crumb,.eyebrow,.muted{color:var(--muted)}h1,h2,h3,h4,strong{color:#f4f5f6}
+.panel,.stat,.card,.table-wrap,.tracking-info,.customer-grid>*,.footer,.toolbar{background:#191b20;color:#eceef1;border:1px solid #2e3138;border-radius:12px;box-shadow:0 8px 24px rgba(0,0,0,.18)}.stat{border-top:2px solid #b51e2b}.stat-icon.blue,.quick-icon.blue{background:rgba(237,41,57,.16);color:#ff5966}
+button.primary,.primary{background:linear-gradient(135deg,#eb2939,#b91425);border:1px solid #f04452;color:#fff;box-shadow:0 6px 16px rgba(185,20,37,.2)}button.primary:hover,.primary:hover{background:linear-gradient(135deg,#fa3b4a,#ca1b2d);filter:brightness(1.04)}
+button:not(.nav-link):not(.mobile-menu):not(.primary){color:#e3e5e9}button:not(.nav-link):not(.mobile-menu):not(.primary):hover{background:#2a2c32;border-color:#454850}
+input,select,textarea,.status-select{background:#121317;color:#f0f1f3;border:1px solid #3a3d45;border-radius:7px}input::placeholder,textarea::placeholder{color:#828894}input:focus,select:focus,textarea:focus{outline:2px solid rgba(237,41,57,.28);border-color:#ec3645}
+.table-wrap{overflow-x:auto}table{color:#e8eaed}thead th{background:#202228;color:#bfc4cc;border-bottom:1px solid #3a3d44}tbody td{border-bottom:1px solid #2c2f35}tbody tr:hover{background:#202126}
+.modal{background:rgba(0,0,0,.72)}.modal>*,.modal form{background:#1a1c21;color:#f1f3f5;border-color:#363941}.small-btn{border:1px solid #3b3e46;border-radius:7px}
+@media(max-width:760px){.sidebar{box-shadow:12px 0 34px rgba(0,0,0,.42)}.topbar{background:#141519}.table-wrap{border-radius:9px}}
+
+.shop{background:#1b1d22!important;border:1px solid #30333a!important;color:#f0f2f5!important}.shop p,.shop small{color:#aeb4be!important}
+.table-wrap td{color:#dfe2e7}.table-wrap td .muted,.table-wrap td small{color:#a3aab5}.table-wrap td:first-child{color:#b8bec7}
+.help{background:#1b1d22!important;border:1px solid #30333a!important;color:#dfe2e7!important;border-radius:10px}.page input,.page select,.page textarea,.page .status-select{background:#121317!important;color:#f0f1f3!important;border-color:#3a3d45!important}.page input::placeholder,.page textarea::placeholder{color:#9299a4!important}.page .small-btn{background:#292b31!important;color:#eceef1!important;border:1px solid #3b3e46!important}
