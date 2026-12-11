@@ -2,6 +2,8 @@
 
 .status-select{border:1px solid #e7ebf2;border-radius:6px;background:#fff;padding:5px 7px;color:#586477;font-size:10px}.small-btn{border:1px solid #e5e9f0;background:#fff;color:#687487;border-radius:6px;padding:5px 8px;font-size:9px}.small-btn:hover{border-color:#aab9fa;color:#4263eb}
 
+.customer-actions{display:flex;justify-content:flex-end;gap:7px;margin-top:13px;padding-top:11px;border-top:1px solid #2c2f35}.customer-actions .danger-btn{color:#ff8c95!important;border-color:#71343b!important}.customer-shortcut{display:flex!important;align-items:center;justify-content:space-between;gap:10px}.customer-shortcut .muted{margin:0}.form-grid input[readonly]{opacity:.82;cursor:default}
+
 
 /* MotoCare performance workshop theme */
 :root{--ink:#f1f3f5;--muted:#a2a8b3;--line:#30333a;--bg:#101114;--blue:#ed2939;--blue-soft:rgba(237,41,57,.14)}
@@ -22,3 +24,43 @@ input,select,textarea,.status-select{background:#121317;color:#f0f1f3;border:1px
 .shop{background:#1b1d22!important;border:1px solid #30333a!important;color:#f0f2f5!important}.shop p,.shop small{color:#aeb4be!important}
 .table-wrap td{color:#dfe2e7}.table-wrap td .muted,.table-wrap td small{color:#a3aab5}.table-wrap td:first-child{color:#b8bec7}
 .help{background:#1b1d22!important;border:1px solid #30333a!important;color:#dfe2e7!important;border-radius:10px}.page input,.page select,.page textarea,.page .status-select{background:#121317!important;color:#f0f1f3!important;border-color:#3a3d45!important}.page input::placeholder,.page textarea::placeholder{color:#9299a4!important}.page .small-btn{background:#292b31!important;color:#eceef1!important;border:1px solid #3b3e46!important}
+
+/* Contrast and interaction fixes for light modal controls and ticket IDs */
+.modal{background:#1a1c21;color:#f1f3f5}
+.modal>*,.modal form{background:transparent;color:#f1f3f5}
+.modal .close{background:#303239;color:#fff;border:1px solid #555963;display:grid;place-items:center;line-height:1}
+.modal .close:hover{background:#3b3e46;color:#fff;border-color:#727782}
+.modal .close:focus-visible,.modal .secondary:focus-visible,.modal .primary:focus-visible{outline:3px solid #ff7b85;outline-offset:2px}
+.modal .secondary{background:#303239;color:#f1f3f5;border:1px solid #555963}
+.modal .secondary:hover{background:#3b3e46;color:#fff;border-color:#727782}
+.modal .form-grid label{color:#d5d8de}
+.modal .form-grid input,.modal .form-grid select{background:#121317;color:#f4f5f7;border-color:#555963}
+.modal .form-grid input::placeholder{color:#b3b8c1;opacity:1}
+.modal .form-grid input[readonly]{color:#d7dbe2;opacity:1}
+.modal .form-grid input:disabled,.modal .form-grid select:disabled{background:#292b31;color:#bfc4cc;border-color:#484b53;opacity:1}
+.modal .form-grid input:focus,.modal .form-grid select:focus{outline:2px solid rgba(255,123,133,.55);outline-offset:1px;border-color:#ff6570}
+.modal .primary:disabled{background:#5a252b;color:#d5c4c6;border-color:#774047;box-shadow:none;cursor:not-allowed;opacity:1}
+.table-wrap td:first-child,.table-wrap td:first-child b{color:#f1f3f5}
+.status-select{color:#f0f1f3;border-color:#555963}
+.status-select:focus-visible,.small-btn:focus-visible,.link-btn:focus-visible,.nav-link:focus-visible{outline:2px solid #ff7b85;outline-offset:2px}
+input:disabled,select:disabled,textarea:disabled{background:#292b31;color:#bfc4cc;border-color:#484b53;opacity:1}
+input::placeholder,textarea::placeholder{color:#b3b8c1;opacity:1}
+
+/* Customer repair history */
+.customer-actions{flex-wrap:wrap}
+.customer-actions .history-btn{color:#ff9aa2!important;border-color:#78343b!important}
+.customer-actions .history-btn:hover{background:#35191d!important;border-color:#e32636!important}
+.history-backdrop{z-index:15}
+.history-modal{width:min(620px,100%);max-height:min(82vh,760px);overflow:auto;background:#17181c;color:#f1f3f5;border:1px solid #3b3033}
+.history-modal header{position:sticky;top:0;background:#17181c;padding-bottom:12px;border-bottom:1px solid #33343a;z-index:1}
+.history-modal h2{font-size:18px}
+.history-body{display:grid;gap:11px;padding-top:14px}
+.history-order{padding:13px;border:1px solid #393b42;border-radius:9px;background:#202126}
+.history-order>header{position:static;display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0;padding:0 0 10px;border:0;background:transparent}
+.history-order>header b{font-size:12px;color:#f4f5f7}
+.history-details{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px 14px}
+.history-details div{min-width:0;padding-top:8px;border-top:1px solid #36383e}
+.history-details small{display:block;color:#aeb4be;font-size:10px;margin-bottom:3px}
+.history-details b{font-size:11px;overflow-wrap:anywhere;color:#f0f1f3}
+.history-empty{margin:0;padding:20px;text-align:center;border:1px dashed #55515a;border-radius:9px;color:#c1c4cb}
+@media(max-width:520px){.customer-actions{justify-content:stretch}.customer-actions .small-btn{flex:1;min-width:82px}.history-modal{max-height:88vh;padding:17px}.history-details{grid-template-columns:1fr}}
