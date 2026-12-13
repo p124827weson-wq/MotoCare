@@ -1,4 +1,8 @@
-const KEY = "motocare-demo-v1";
+const shopSession = window.MotoCareAuth?.getSession();
+if (!shopSession) { window.location.replace("login.html"); }
+const shopId = shopSession?.shopId || "";
+const KEY = window.MotoCareAuth.dataKey(shopId);
+const LEGACY_KEY = "motocare-demo-v1";
 const seed = {
   orders:[
     {id:"MC-20261207-01",name:"陳先生",phone:"0912345168",plate:"KQX-2187",vehicle:"Yamaha 勁戰六代",service:"更換機油、檢查煞車",amount:850,status:"施工中",date:"2026-12-07",due:"今日 17:30"},
@@ -23,7 +27,7 @@ const seed = {
 };
 let data = loadData();
 let modalType = "";
-function loadData(){let d;try{const v=JSON.parse(localStorage.getItem(KEY));d=v&&v.orders&&v.customers&&v.parts?v:structuredClone(seed)}catch{d=structuredClone(seed)}d.customers.forEach((c,i)=>{if(!c.id)c.id="CU-"+String(i+1).padStart(4,"0")});d.orders.forEach(o=>{if(!o.customerId){const plate=normalizePlate(o.plate),phone=normalizePhone(o.phone),name=String(o.name??"").trim().replace(/\s/g,"");const candidates=d.customers.filter(c=>plate&&normalizePlate(c.plate)===plate&&(phone?normalizePhone(c.phone)===phone:(!name||String(c.name??"").trim().replace(/\s/g,"")===name)));if(candidates.length===1)o.customerId=candidates[0].id}if(!o.stage){o.stage=o.status==="已完成"||o.status==="待取車"?"已完工":o.status==="施工中"?"維修中":"待拆檢"}o.status=o.stage;o.quote=o.quote||null;o.timeline=o.timeline||[]});return d}
+function loadData(){let d=null;const valid=v=>v&&Array.isArray(v.orders)&&Array.isArray(v.customers)&&Array.isArray(v.parts);try{d=JSON.parse(localStorage.getItem(KEY)||"null")}catch{}if(!valid(d)){if(shopId==="MC001"){try{const legacy=JSON.parse(localStorage.getItem(LEGACY_KEY)||"null");if(valid(legacy))d=legacy}catch{}}if(!valid(d))d=shopId==="MC001"?structuredClone(seed):{orders:[],customers:[],parts:[]};localStorage.setItem(KEY,JSON.stringify(d))}d.customers.forEach((c,i)=>{if(!c.id)c.id="CU-"+String(i+1).padStart(4,"0")});d.orders.forEach(o=>{if(!o.customerId){const plate=normalizePlate(o.plate),phone=normalizePhone(o.phone),name=String(o.name??"").trim().replace(/\s/g,"");const candidates=d.customers.filter(c=>plate&&normalizePlate(c.plate)===plate&&(phone?normalizePhone(c.phone)===phone:(!name||String(c.name??"").trim().replace(/\s/g,"")===name)));if(candidates.length===1)o.customerId=candidates[0].id}if(!o.stage){o.stage=o.status==="已完成"||o.status==="待取車"?"已完工":o.status==="施工中"?"維修中":"待拆檢"}o.status=o.stage;o.quote=o.quote||null;o.timeline=o.timeline||[]});return d}
 function save(){localStorage.setItem(KEY,JSON.stringify(data));renderAll();renderCatalog()}
 function normalizePlate(v){return String(v??"").toUpperCase().replace(/[^A-Z0-9]/g,"")}
 function normalizePhone(v){const digits=String(v??"").replace(/\D/g,"");return digits.startsWith("886")?"0"+digits.slice(3):digits}
@@ -41,7 +45,7 @@ function renderDashboard(){
  document.getElementById("navPending").textContent=pending;
  const rev=data.orders.reduce((s,o)=>s+Number(o.amount||0),0);
  document.getElementById("monthlyRevenue").textContent=money(rev);
- document.getElementById("todayOrders").textContent=String(data.orders.filter(o=>o.date==="2026-12-07").length+4).padStart(2,"0");
+ const todayKey=new Date().toISOString().slice(0,10);document.getElementById("todayOrders").textContent=String(data.orders.filter(o=>o.date===todayKey).length).padStart(2,"0");
  document.getElementById("recentOrders").innerHTML=data.orders.slice(0,5).map(o=>'<tr><td><b>'+escapeHtml(o.id)+'</b></td><td><b>'+escapeHtml(o.name)+'</b><br><span class="muted">'+escapeHtml(o.plate)+'</span></td><td>'+escapeHtml(o.service)+'</td><td>'+statusBadge(o.status)+'</td><td>'+money(o.amount)+'</td></tr>').join("")||'<tr><td colspan="5">目前沒有工單</td></tr>';
  document.getElementById("stockAlerts").innerHTML=data.parts.filter(p=>p.stock<p.safe).map(p=>'<div class="alert"><span class="alert-mark">!</span><span><b>'+escapeHtml(p.name)+'</b><small>'+escapeHtml(p.id)+' · 安全庫存 '+p.safe+'</small></span><em>剩 '+p.stock+' 件</em></div>').join("")||'<p class="muted">目前沒有低庫存提醒。</p>';
 }
