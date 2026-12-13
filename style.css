@@ -71,3 +71,59 @@ input::placeholder,textarea::placeholder{color:#b3b8c1;opacity:1}
 .portal-switch{display:inline-flex;align-items:center;gap:6px;padding:8px 12px;border:1px solid #7e2831;border-radius:8px;background:#291417;color:#ffb2b8;text-decoration:none;font-size:11px;font-weight:700}.portal-switch:hover{background:#421920;color:#fff}
 @media(max-width:760px){.stage-progress{gap:3px}.stage-step{font-size:9px}.stage-step i{width:25px;height:25px}.catalog-grid{grid-template-columns:1fr}.catalog-card{grid-template-columns:76px 1fr}.catalog-card img,.catalog-placeholder{width:76px;height:76px}.portal-actions>*{flex:1}}
 
+/* Mobile modal: keep actions reachable while the form fields scroll. */
+@media(max-width:760px){
+  .modal-backdrop{
+    height:100vh;
+    overflow-y:auto;
+    overscroll-behavior:contain;
+    -webkit-overflow-scrolling:touch;
+    align-items:flex-start;
+    justify-content:center;
+    padding:calc(env(safe-area-inset-top,0px) + 8px) 12px calc(env(safe-area-inset-bottom,0px) + 8px);
+  }
+  .modal-backdrop.show{display:flex}
+  .modal{
+    display:flex;
+    flex-direction:column;
+    width:min(520px,100%);
+    max-height:calc(100vh - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px) - 16px);
+    min-height:0;
+    margin:auto;
+    padding:18px 18px 0;
+    overflow:hidden;
+  }
+  .modal header{flex:0 0 auto}
+  .modal form{
+    display:flex;
+    flex:1 1 auto;
+    flex-direction:column;
+    min-height:0;
+    overflow:hidden;
+  }
+  .modal .form-grid{
+    flex:1 1 auto;
+    min-height:0;
+    overflow-y:auto;
+    overscroll-behavior:contain;
+    -webkit-overflow-scrolling:touch;
+    padding:2px 2px 14px 0;
+  }
+  .modal-actions{
+    position:sticky;
+    bottom:0;
+    z-index:2;
+    flex:0 0 auto;
+    margin:0;
+    padding:12px 0 calc(12px + env(safe-area-inset-bottom,0px));
+    background:#1a1c21;
+    border-top:1px solid #363941;
+  }
+}
+@supports (height:100dvh){
+  @media(max-width:760px){
+    .modal-backdrop{height:100dvh}
+    .modal{max-height:calc(100dvh - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px) - 16px)}
+  }
+}
+
