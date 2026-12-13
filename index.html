@@ -20,12 +20,13 @@
       <button class="nav-link" data-page="customers"><span>♙</span>客戶與車輛</button>
       <button class="nav-link" data-page="inventory"><span>▧</span>零件庫存</button>
       <button class="nav-link" data-page="tracking"><span>⌖</span>客戶進度查詢</button>
+      <button class="nav-link" data-page="catalog"><span>⌕</span>客戶零件查詢</button>
       <button class="nav-link" data-page="reports"><span>▥</span>營運報表</button>
     </nav>
     <div class="sidebar-bottom"><div class="help"><b>✦ 使用展示資料</b><p>本系統為課堂專題雛形，資料保存在目前瀏覽器。</p></div><div class="profile"><span class="profile-avatar">林</span><span><b>林店長</b><small>系統管理員</small></span></div></div>
   </aside>
   <main class="main">
-    <header class="topbar"><button class="mobile-menu" id="mobileMenu">☰</button><div class="crumb">工作空間 <span>/</span> <b id="pageTitle">營運總覽</b></div><div class="top-right"><span id="today"></span><span class="avatar">林</span></div></header>
+    <header class="topbar"><button class="mobile-menu" id="mobileMenu">☰</button><div class="crumb">工作空間 <span>/</span> <b id="pageTitle">營運總覽</b></div><div class="top-right"><span id="today"></span><a class="portal-switch" href="customer.html">客戶端入口 ↗</a><span class="avatar">林</span></div></header>
     <section class="page active" id="page-dashboard">
       <div class="heading"><div><p class="eyebrow">WORKSHOP OVERVIEW</p><h1>早安，林店長 <span>✦</span></h1><p class="muted">掌握今日店務狀況，快速安排維修工作。</p></div><button class="primary" data-modal="order">＋ 新增維修工單</button></div>
       <div class="stats">
@@ -45,9 +46,10 @@
     </section>
     <section class="page" id="page-orders">
       <div class="heading"><div><p class="eyebrow">SERVICE MANAGEMENT</p><h1>維修工單</h1><p class="muted">建立、追蹤與管理每一筆維修服務。</p></div><button class="primary" data-modal="order">＋ 新增維修工單</button></div>
-      <div class="toolbar"><input id="orderSearch" placeholder="搜尋工單、客戶或車牌…"><select id="orderFilter"><option value="all">所有狀態</option><option>待檢修</option><option>施工中</option><option>待取車</option><option>已完成</option></select></div>
-      <article class="panel"><div class="table-wrap"><table><thead><tr><th>工單編號</th><th>客戶</th><th>車牌／車型</th><th>維修項目</th><th>金額</th><th>狀態</th><th>操作</th></tr></thead><tbody id="ordersTable"></tbody></table></div><div class="table-foot" id="orderCount"></div></article>
+      <div class="toolbar"><input id="orderSearch" placeholder="搜尋工單、客戶或車牌…"><select id="orderFilter"><option value="all">所有狀態</option><option>待拆檢</option><option>報價確認中</option><option>維修中</option><option>已完工</option></select></div>
+      <article class="panel"><div class="table-wrap"><table><thead><tr><th>工單編號</th><th>客戶</th><th>車牌／車型</th><th>維修項目</th><th>金額</th><th>進度</th><th>操作</th></tr></thead><tbody id="ordersTable"></tbody></table></div><div class="table-foot" id="orderCount"></div></article>
     </section>
+    <section class="page" id="page-catalog"><div class="heading"><div><p class="eyebrow">CUSTOMER PARTS CATALOG</p><h1>零件價格查詢</h1><p class="muted">價格與庫存來自店內管理資料，僅供查詢。</p></div></div><div class="toolbar"><input id="catalogSearch" placeholder="搜尋名稱、分類或零件編號…"><select id="catalogCategory"><option value="all">所有分類</option></select><select id="catalogStock"><option value="all">所有庫存</option><option value="available">有庫存</option><option value="out">暫無庫存</option></select></div><div id="catalogGrid" class="catalog-grid"></div></section>
     <section class="page" id="page-customers">
       <div class="heading"><div><p class="eyebrow">CUSTOMER RELATIONSHIP</p><h1>客戶與車輛</h1><p class="muted">集中管理客戶聯絡方式、車輛資訊與服務紀錄。</p></div><button class="primary" data-modal="customer">＋ 新增客戶</button></div>
       <div class="toolbar"><input id="customerSearch" placeholder="搜尋姓名、電話或車牌…"><span class="muted" id="customerCount"></span></div><div class="customer-grid" id="customerGrid"></div>
@@ -60,7 +62,7 @@
     </section>
     <section class="page" id="page-tracking">
       <div class="heading"><div><p class="eyebrow">CUSTOMER PORTAL</p><h1>客戶進度查詢</h1><p class="muted">模擬客戶使用工單編號與手機末三碼查詢維修進度。</p></div></div>
-      <div class="tracking-layout"><article class="panel tracking-box"><div class="tracking-symbol">⌖</div><h2>查詢維修進度</h2><p class="muted">輸入維修單號與聯絡手機末三碼。</p><form id="trackingForm"><label>維修工單編號<input id="trackingId" placeholder="例如：MC-20261207-01" required></label><label>手機末三碼<input id="trackingPhone" placeholder="例如：168" maxlength="3" inputmode="numeric" required></label><button class="primary full">查詢進度 →</button></form><div id="trackingResult"></div></article><aside class="tracking-info"><div>🏍️</div><h2>維修進度透明，服務更安心</h2><p>減少客戶反覆致電詢問的時間，也讓店家更有效率地回覆維修狀態。</p><ul><li>✓ 即時掌握維修狀態</li><li>✓ 查看維修項目與報價</li><li>✓ 減少電話詢問成本</li></ul></aside></div>
+      <div class="tracking-layout"><article class="panel tracking-box"><div class="tracking-symbol">⌖</div><h2>查詢維修進度</h2><p class="muted">輸入工單編號與完整留存手機號碼。</p><form id="trackingForm"><label>維修工單編號<input id="trackingId" placeholder="例如：MC-20261207-01" required></label><label>聯絡手機<input id="trackingPhone" placeholder="09xxxxxxxx" maxlength="10" inputmode="numeric" required></label><button class="primary full">查詢進度 →</button></form><div id="trackingResult"></div></article><aside class="tracking-info"><div>🏍️</div><h2>維修進度透明，服務更安心</h2><p>減少客戶反覆致電詢問的時間，也讓店家更有效率地回覆維修狀態。</p><ul><li>✓ 查看四階段進度</li><li>✓ 查看報價與照片並回覆</li><li>✓ 查詢自己名下的工單</li></ul></aside></div>
     </section>
     <section class="page" id="page-reports">
       <div class="heading"><div><p class="eyebrow">BUSINESS INSIGHTS</p><h1>營運報表</h1><p class="muted">透過簡易統計掌握維修服務與營運狀況。</p></div><span class="tag">示範資料</span></div>
@@ -75,3 +77,4 @@
 <div class="toast" id="toast"></div>
 <script src="app.js"></script>
 </body></html>
+
