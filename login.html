@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#101114">
+  <title>MotoCare｜店家登入</title>
+  <style>
+    *{box-sizing:border-box}body{margin:0;min-height:100vh;min-height:100dvh;display:grid;place-items:center;padding:22px;background:radial-gradient(ellipse at 80% 0%,#351116 0,transparent 40%),#0b0c0f;color:#f4f5f7;font:15px/1.6 system-ui,"Noto Sans TC",sans-serif}.login-card{width:min(440px,100%);padding:30px;background:#191b20;border:1px solid #30333a;border-radius:18px;box-shadow:0 24px 70px #0008}.brand{display:flex;align-items:center;gap:12px;margin-bottom:26px;font-size:20px;font-weight:800}.logo{display:grid;place-items:center;width:44px;height:44px;border-radius:12px;background:linear-gradient(145deg,#ff3548,#a90f20);font-size:23px}.brand small{display:block;color:#a6adba;font-size:10px;letter-spacing:.2em}.eyebrow{color:#ff8992;font-size:11px;font-weight:800;letter-spacing:.18em}.login-card h1{margin:5px 0 3px;font-size:26px}.sub{margin:0 0 20px;color:#a6adba;font-size:13px}.field{display:grid;gap:7px;margin:14px 0;color:#d5d8de;font-size:13px}.field input{width:100%;padding:13px 14px;border:1px solid #454850;border-radius:9px;background:#101114;color:#f4f5f7;font:inherit}.field input:focus{outline:2px solid #e3263644;border-color:#e32636}.submit{width:100%;margin-top:9px;padding:13px;border:1px solid #f04452;border-radius:9px;background:linear-gradient(135deg,#eb2939,#b91425);color:#fff;font:inherit;font-weight:800;cursor:pointer}.message{min-height:24px;margin:10px 0 0;color:#ff9aa2;font-size:12px}.notice{margin-top:18px;padding:12px;border-left:3px solid #e32636;background:#25171a;color:#d8bfc2;font-size:11px;line-height:1.7}.stores{display:grid;gap:5px;margin-top:15px;color:#aeb4be;font-size:11px}.stores b{color:#e5e7eb}@media(max-width:480px){.login-card{padding:22px}}
+  </style>
+</head>
+<body>
+  <main class="login-card">
+    <div class="brand"><span class="logo">M</span><span>MotoCare<small>WORKSHOP MANAGEMENT</small></span></div>
+    <span class="eyebrow">SHOP PORTAL</span>
+    <h1>店家登入</h1>
+    <p class="sub">請使用店家編號與密碼進入管理端。</p>
+    <form id="loginForm">
+      <label class="field">店家編號<input id="shopId" required autocomplete="username" placeholder="例如：MC001"></label>
+      <label class="field">密碼<input id="password" type="password" required autocomplete="current-password" placeholder="輸入示範密碼"></label>
+      <button class="submit" type="submit">登入管理端</button>
+      <p class="message" id="loginMessage" role="alert"></p>
+    </form>
+    <div class="notice"><b>展示用登入，並非安全的帳號驗證。</b><br>帳號密碼寫在前端程式中，資料保存在此瀏覽器 LocalStorage；不能用於真實營運或保護機敏資料。</div>
+    <div class="stores"><b>示範店家</b><span>MC001｜蔡氏機車維修</span><span>MC002｜林家車業</span><span>MC003｜鄭記機車行</span></div>
+  </main>
+  <script src="auth.js"></script>
+  <script>MotoCareAuth.startLogin();</script>
+</body>
+</html>
+
